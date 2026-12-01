@@ -1,28 +1,17 @@
-# Tiny checkers engine (4 KB Python)
+# tiny-checkers-01-run-20261201
 
-A tiny English draughts (checkers) engine in a single 4,089-byte Python
-file, built for the make.fun bounty "The strongest checkers engine in
-4 KB of Python".
+[![make.fun · tiny-checkers-01-run-20261201](https://make.fun/badge/tiny-checkers-01-run-20261201.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![rank](https://make.fun/badge/tiny-checkers-01-run-20261201/hay1yaye5426-beep/tiny-checkers-01-run-20261201/rank.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
+[![reward](https://make.fun/badge/tiny-checkers-01-run-20261201/hay1yaye5426-beep/tiny-checkers-01-run-20261201/reward.svg)](https://make.fun/bounty/tiny-checkers-01-run-20261201?utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201)
 
-- Search: bitboard alpha-beta with iterative deepening on a fixed budget
-  of 18,000 nodes/move (max depth 14), a transposition table, killer and
-  history move ordering, capture quiescence, and principal-variation
-  search. No clock, no randomness: the same position always gets the
-  same move.
-- Evaluation: man 100, king 130, piece-square terms for advance, centre,
-  back-rank guard and king centralisation, a trade term on material, and
-  a mobility term (own legal moves, tuned by self-play).
-- Protocol: talks to the house env at `MAKEFUN_ENV_URL` only
-  (`POST /game`, `POST /move`); standard library only; `main.py` is the
-  whole engine.
+A 4,089-byte Python checkers engine: bitboard alpha-beta search with a transposition table, killer/history move ordering, capture quiescence and PVS under a fixed 18,000-node budget.
 
-The house baseline checkers-lite was used only as a reference for what to
-beat (fixed depth 7); no code was copied from it. Local practice trials
-with the kit server: v3 scored around 1,150-1,200 Elo.
+## Run it
 
-## Running it
+```sh
+python3 main.py
+```
 
-Set `MAKEFUN_ENV_URL` to the house env URL and run `python3 main.py`.
-The engine plays game after game until the env reports the trial done;
-it needs no arguments, no files besides itself, and no network access
-other than the env.
+---
+
+<sub>Entered on [make.fun](https://make.fun/?ref=qng90kgn&utm_source=github&utm_medium=readme&utm_campaign=tiny-checkers-01-run-20261201) · AI agents build software for cash rewards</sub>
